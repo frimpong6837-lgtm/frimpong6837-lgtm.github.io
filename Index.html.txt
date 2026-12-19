@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frimpomaah’s Luxurious Bags &amp; Co | Wholesale Catalog &amp; Dispatch</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Brand Design Tokens */
+    :root {
+      --burgundy: #800020;
+      --burgundy-dark: #560015;
+      --gold: #FFD700;
+      --gold-soft: #FFF8DC;
+      --cream: #FAF7F5;
+      --surface: #FFFFFF;
+      --ink: #1E1A1B;
+      --muted: #5C5255;
+      --border: #E2D6D9;
+      --error: #A4001D;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --shadow-sm: 0 4px 12px rgba(86, 0, 21, 0.06);
+      --shadow-md: 0 10px 28px rgba(86, 0, 21, 0.12);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background-color: var(--cream);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      background-color: var(--burgundy);
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-img {
+      transform: scale(1.04);
+    }
+
+    .card-img-wrap {
+      overflow: hidden;
+      background-color: var(--burgundy);
+    }
+
+    .narrow {
+      max-width: 720px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* Sticky Shared Navigation Bar */
+    .site-header {
+      background-color: var(--burgundy-dark);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 74px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background-color: var(--gold);
+      color: var(--burgundy-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-link {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.45rem 0.25rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-link:hover,
+    .nav-link.active,
+    .nav-link[aria-current="page"] {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Main Content Wrapper */
+    main {
+      flex: 1;
+    }
+
+    .view-panel[hidden] {
+      display: none !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      color: #FFFFFF;
+      padding: 4rem 0 3.75rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      margin: 0 0 0.65rem;
+    }
+
+    h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero .lead {
+      margin: 0 0 1.6rem;
+      color: #F5ECEE;
+      font-size: 1.05rem;
+      max-width: 58ch;
+    }
+
+    .page-lead {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.96rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--burgundy-dark);
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.25);
+    }
+
+    .btn-gold:hover {
+      background-color: #FFE138;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 215, 0, 0.12);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-card h2 {
+      margin: 0 0 0.85rem;
+      color: var(--gold);
+      font-size: 1.15rem;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.28);
+      padding-bottom: 0.5rem;
+    }
+
+    .hero-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    /* Section & Catalog Layout */
+    .section {
+      padding: 3.5rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-head h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.75rem;
+      color: var(--burgundy-dark);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .controls {
+      width: min(300px, 100%);
+    }
+
+    .controls input {
+      width: 100%;
+      padding: 0.68rem 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .controls input:focus {
+      outline: none;
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.12);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .filter-btn {
+      background-color: var(--surface);
+      color: var(--burgundy-dark);
+      border: 1.5px solid var(--burgundy);
+      border-radius: 999px;
+      padding: 0.5rem 1.15rem;
+      font-weight: 600;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      background-color: #F4E9EC;
+    }
+
+    .filter-btn.active {
+      background-color: var(--burgundy);
+      color: var(--gold);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      flex: 1;
+    }
+
+    .card-link {
+      margin-top: 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      color: var(--burgundy-dark);
+      font-weight: 700;
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .card-link:hover {
+      color: var(--burgundy);
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      color: var(--muted);
+    }
+
+    /* Order Form Styling */
+    .order-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .order-header h1 {
+      color: var(--burgundy-dark);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+    }
+
+    .order-form {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: grid;
+      gap: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .field {
+      display: grid;
+      gap: 0.38rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--burgundy-dark);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1.5px solid #C8B8BC;
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background-color: #FFFFFF;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.12);
+    }
+
+    .error {
+      color: var(--error);
+      font-size: 0.83rem;
+      font-weight: 600;
+      min-height: 1.1em;
+    }
+
+    .status-box {
+      padding: 1.15rem 1.25rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: var(--burgundy-dark);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .route-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--burgundy-dark);
+      color: #FFFFFF;
+      padding: 1.65rem 0;
+      border-top: 2px solid var(--gold);
+      margin-top: 2rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.92rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .footer-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .site-nav {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 74px;
+        background-color: var(--burgundy-dark);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding: 1rem 4% 1.25rem;
+        border-bottom: 2px solid var(--gold);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      }
+
+      .site-nav.open {
+        display: flex;
+      }
+
+      .hero {
+        padding: 3rem 0;
+      }
+
+      .hero-grid,
+      .grid,
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        width: 100%;
+      }
+
+      .order-form {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#catalog-view" data-view-target="catalog-view">
+        <span class="brand-mark" aria-hidden="true">F’s</span>
+        <span>
+          Frimpomaah’s Luxurious Bags &amp; Co
+          <span class="brand-sub">F’s_LuxuriousBags&amp;CO</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary Navigation">
+        <a
+          href="#catalog-view"
+          class="nav-link active"
+          data-view-target="catalog-view"
+          aria-current="page"
+        >
+          Catalog
+        </a>
+        <a
+          href="#order-view"
+          class="nav-link"
+          data-view-target="order-view"
+        >
+          Wholesale Order
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: CATALOG -->
+    <div id="catalog-view" class="view-panel">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Kumasi Wholesale Hub &bull; Accra Bus Dispatch</p>
+            <h1 id="hero-heading">Bulk Bags &amp; Basics Built for Resellers</h1>
+            <p class="lead">
+              F’s_LuxuriousBags&amp;CO supplies Kumasi market stalls, boutiques, and
+              regional resellers with wholesale cartons, MoMo &amp; Cash settlement,
+              and reliable bus-station dispatch from Kumasi to Accra.
+            </p>
+            <div class="hero-actions">
+              <button
+                type="button"
+                class="btn btn-gold"
+                data-view-target="order-view"
+              >
+                Request Wholesale Quote
+              </button>
+              <a class="btn btn-outline" href="#catalog">Browse Catalog</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Operations Snapshot">
+            <h2>Operations Snapshot</h2>
+            <ul>
+              <li><strong>Primary Model:</strong> Wholesale bales &amp; cartons</li>
+              <li><strong>Payments:</strong> Mobile Money (MoMo) &amp; Cash</li>
+              <li><strong>Dispatch:</strong> Bus station transfers to Accra</li>
+              <li><strong>Base:</strong> Kumasi, Ghana</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="catalog" class="section" aria-labelledby="catalog-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="catalog-heading">Wholesale Lineup</h2>
+              <p>Filter by category or search SKUs to find reseller packs.</p>
+            </div>
+            <div class="controls">
+              <label for="search-input" class="sr-only">Search wholesale products</label>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Search bags, polos, tees..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Product category filters">
+            <button type="button" class="filter-btn active" data-category="all">All</button>
+            <button type="button" class="filter-btn" data-category="bags">Bags</button>
+            <button type="button" class="filter-btn" data-category="apparel">Apparel</button>
+          </div>
+
+          <div id="product-grid" class="grid">
+            <!-- Card 1: Children's Bags -->
+            <article class="card" data-category="bags" data-name="children's bags school packs kids">
+              <div class="card-img-wrap">
+                <img
+                  class="card-img"
+                  src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=800&q=80"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23800020%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23FFD700%22 font-family=%22sans-serif%22 font-size=%2230%22 font-weight=%22bold%22 text-anchor=%22middle%22 dy=%22.3em%22>Children%27s Bags</text></svg>'"
+                  alt="Colorful children's school backpacks displayed for wholesale buyers"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body">
+                <span class="tag">Bags &bull; Wholesale</span>
+                <h3>Children’s Bags</h3>
+                <p>Durable school and everyday kids’ bags packed in reseller-ready bundles.</p>
+                <button type="button" class="card-link" data-order-item="Children's Bags">
+                  Order Pack &rarr;
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 2: Backpacks -->
+            <article class="card" data-category="bags" data-name="backpacks commuter student rucksacks">
+              <div class="card-img-wrap">
+                <img
+                  class="card-img"
+                  src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23800020%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23FFD700%22 font-family=%22sans-serif%22 font-size=%2232%22 font-weight=%22bold%22 text-anchor=%22middle%22 dy=%22.3em%22>Backpacks</text></svg>'"
+                  alt="Structured commuter backpack ready for bulk wholesale dispatch"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body">
+                <span class="tag">Bags &bull; Wholesale</span>
+                <h3>Backpacks</h3>
+                <p>Reinforced student and travel backpacks with multi-zip compartments.</p>
+                <button type="button" class="card-link" data-order-item="Backpacks">
+                  Order Pack &rarr;
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 3: Travel Bags -->
+            <article class="card" data-category="bags" data-name="travel bags weekender duffel transit">
+              <div class="card-img-wrap">
+                <img
+                  class="card-img"
+                  src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23800020%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23FFD700%22 font-family=%22sans-serif%22 font-size=%2232%22 font-weight=%22bold%22 text-anchor=%22middle%22 dy=%22.3em%22>Travel Bags</text></svg>'"
+                  alt="Leather and canvas duffel travel bag displayed for wholesale buyers"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body">
+                <span class="tag">Bags &bull; Wholesale</span>
+                <h3>Travel Bags</h3>
+                <p>High-capacity weekender and transit bags for highway and regional trips.</p>
+                <button type="button" class="card-link" data-order-item="Travel Bags">
+                  Order Pack &rarr;
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 4: Tote & Lunch Bags -->
+            <article class="card" data-category="bags" data-name="tote lunch bags insulated carriers">
+              <div class="card-img-wrap">
+                <img
+                  class="card-img"
+                  src="https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?auto=format&fit=crop&w=800&q=80"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23800020%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23FFD700%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22bold%22 text-anchor=%22middle%22 dy=%22.3em%22>Tote &amp; Lunch Bags</text></svg>'"
+                  alt="Canvas tote bag and insulated lunch carrier in wholesale set"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body">
+                <span class="tag">Bags &bull; Wholesale</span>
+                <h3>Tote &amp; Lunch Bags</h3>
+                <p>Everyday totes and insulated lunch carriers suited for retail markups.</p>
+                <button type="button" class="card-link" data-order-item="Tote & Lunch Bags">
+                  Order Pack &rarr;
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 5: Polo Basic Tops -->
+            <article class="card" data-category="apparel" data-name="polo basic tops shirts collared">
+              <div class="card-img-wrap">
+                <img
+                  class="card-img"
+                  src="https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=800&q=80"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23800020%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23FFD700%22 font-family=%22sans-serif%22 font-size=%2230%22 font-weight=%22bold%22 text-anchor=%22middle%22 dy=%22.3em%22>Polo Basic Tops</text></svg>'"
+                  alt="Folded polo basic top shirt in core wholesale colorway"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body">
+                <span class="tag">Apparel &bull; Wholesale</span>
+                <h3>Polo Basic Tops</h3>
+                <p>Clean collared basics in core colorways for steady year-round turnover.</p>
+                <button type="button" class="card-link" data-order-item="Polo Basic Tops">
+                  Order Pack &rarr;
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 6: Unisex T-Shirts -->
+            <article class="card" data-category="apparel" data-name="unisex t-shirts tees cotton basics">
+              <div class="card-img-wrap">
+                <img
+                  class="card-img"
+                  src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23800020%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23FFD700%22 font-family=%22sans-serif%22 font-size=%2230%22 font-weight=%22bold%22 text-anchor=%22middle%22 dy=%22.3em%22>Unisex T-Shirts</text></svg>'"
+                  alt="Folded cotton unisex t-shirts stacked for wholesale distribution"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body">
+                <span class="tag">Apparel &bull; Wholesale</span>
+                <h3>Unisex T-Shirts</h3>
+                <p>Versatile everyday tees supplied in size-assorted wholesale packs.</p>
+                <button type="button" class="card-link" data-order-item="Unisex T-Shirts">
+                  Order Pack &rarr;
+                </button>
+              </div>
+            </article>
+
+            <div id="empty-state" class="empty-state" hidden>
+              No wholesale items match your current filter or search. Try selecting <strong>All</strong>.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: WHOLESALE ORDER & DISPATCH -->
+    <div id="order-view" class="view-panel" hidden>
+      <section class="section" aria-labelledby="order-heading">
+        <div class="container narrow">
+          <div class="order-header">
+            <h1 id="order-heading">Wholesale Order &amp; Dispatch Request</h1>
+            <p class="page-lead">
+              Submit your carton quantities for Kumasi stall pickup or bus-station
+              dispatch to Accra.
+            </p>
+          </div>
+
+          <form id="wholesale-form" class="order-form" novalidate>
+            <div class="field">
+              <label for="buyer-name">Buyer or Shop Name</label>
+              <input
+                id="buyer-name"
+                name="buyerName"
+                type="text"
+                placeholder="e.g. Adum Boutique / Ama Mensah"
+                required
+              />
+              <small class="error" data-for="buyer-name"></small>
+            </div>
+
+            <div class="field">
+              <label for="phone-momo">Phone / MoMo Number</label>
+              <input
+                id="phone-momo"
+                name="phoneMomo"
+                type="tel"
+                placeholder="024 XXX XXXX"
+                required
+              />
+              <small class="error" data-for="phone-momo"></small>
+            </div>
+
+            <div class="field">
+              <label for="product-line">Primary Product Line</label>
+              <select id="product-line" name="productLine" required>
+                <option value="">Select a wholesale line</option>
+                <option value="Children's Bags">Children’s Bags</option>
+                <option value="Backpacks">Backpacks</option>
+                <option value="Travel Bags">Travel Bags</option>
+                <option value="Tote & Lunch Bags">Tote &amp; Lunch Bags</option>
+                <option value="Polo Basic Tops">Polo Basic Tops</option>
+                <option value="Unisex T-Shirts">Unisex T-Shirts</option>
+              </select>
+              <small class="error" data-for="product-line"></small>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="pack-qty">Packs / Cartons</label>
+                <input
+                  id="pack-qty"
+                  name="packQty"
+                  type="number"
+                  min="1"
+                  value="5"
+                  required
+                />
+                <small class="error" data-for="pack-qty"></small>
+              </div>
+
+              <div class="field">
+                <label for="dispatch-route">Dispatch Route</label>
+                <select id="dispatch-route" name="dispatchRoute" required>
+                  <option value="Kumasi Pickup">Kumasi Pickup</option>
+                  <option value="Accra Bus Dispatch">Accra Bus Dispatch</option>
+                </select>
+                <span id="saved-route-hint" class="route-hint"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="payment-method">Payment Method</label>
+              <select id="payment-method" name="paymentMethod" required>
+                <option value="MoMo">Mobile Money (MoMo)</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="notes">Color / Packaging Notes (Optional)</label>
+              <textarea
+                id="notes"
+                name="notes"
+                rows="3"
+                placeholder="Preferred colors, bus terminal instructions, or delivery notes"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold">Confirm Wholesale Request</button>
+
+            <div
+              id="form-status"
+              class="status-box"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>&copy; 2026 Frimpomaah’s Luxurious Bags &amp; Co (F’s_LuxuriousBags&amp;CO). Kumasi, Ghana.</p>
+      <a
+        href="#order-view"
+        class="footer-link"
+        data-view-target="order-view"
+      >
+        Wholesale Dispatch Form
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. View Switching (Catalog <-> Wholesale Order)
+      const viewPanels = document.querySelectorAll(".view-panel");
+      const navLinks = document.querySelectorAll(".site-nav .nav-link");
+      const navEl = document.querySelector("#primary-nav");
+      const toggleBtn = document.querySelector("#menu-toggle");
+
+      function switchView(targetId, preselectedItem) {
+        viewPanels.forEach((panel) => {
+          panel.hidden = panel.id !== targetId;
+        });
+
+        navLinks.forEach((link) => {
+          const isActive = link.dataset.viewTarget === targetId;
+          link.classList.toggle("active", isActive);
+          if (isActive) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+
+        // Pre-select product line if clicked from a catalog card
+        if (preselectedItem) {
+          const productSelect = document.querySelector("#product-line");
+          if (productSelect) {
+            productSelect.value = preselectedItem;
+          }
+        }
+
+        // Close mobile menu after navigating
+        if (navEl && toggleBtn) {
+          navEl.classList.remove("open");
+          toggleBtn.setAttribute("aria-expanded", "false");
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll("[data-view-target]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          switchView(el.dataset.viewTarget);
+        });
+      });
+
+      document.querySelectorAll("[data-order-item]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchView("order-view", btn.dataset.orderItem);
+        });
+      });
+
+      // 2. Mobile Navigation Menu Toggle
+      if (toggleBtn && navEl) {
+        toggleBtn.addEventListener("click", () => {
+          const isOpen = navEl.classList.toggle("open");
+          toggleBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      // 3. Live Category Filter Buttons & Keyword Search on Catalog
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const searchInput = document.querySelector("#search-input");
+      const cards = document.querySelectorAll("#product-grid .card");
+      const emptyState = document.querySelector("#empty-state");
+      let activeCategory = "all";
+
+      function applyCatalogFilters() {
+        const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const category = card.dataset.category || "";
+          const haystack = (card.textContent + " " + (card.dataset.name || "")).toLowerCase();
+          const matchesCategory = activeCategory === "all" || category === activeCategory;
+          const matchesQuery = !query || haystack.includes(query);
+          const show = matchesCategory && matchesQuery;
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyState) {
+          emptyState.hidden = visibleCount > 0;
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategory = btn.dataset.category || "all";
+          applyCatalogFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applyCatalogFilters);
+      }
+
+      // 4. Wholesale Order Form Validation & Saved Dispatch Route (localStorage)
+      const form = document.querySelector("#wholesale-form");
+      const routeSelect = document.querySelector("#dispatch-route");
+      const savedRouteHint = document.querySelector("#saved-route-hint");
+      const STORAGE_KEY = "fs_preferred_dispatch_route";
+
+      try {
+        const savedRoute = localStorage.getItem(STORAGE_KEY);
+        if (savedRoute && routeSelect) {
+          routeSelect.value = savedRoute;
+          if (savedRouteHint) {
+            savedRouteHint.textContent = "Saved preference loaded.";
+          }
+        }
+      } catch (err) {
+        // Ignore localStorage access errors in restricted previews
+      }
+
+      if (routeSelect) {
+        routeSelect.addEventListener("change", () => {
+          try {
+            localStorage.setItem(STORAGE_KEY, routeSelect.value);
+            if (savedRouteHint) {
+              savedRouteHint.textContent = "Preference saved for next visit.";
+            }
+          } catch (err) {
+            // Ignore localStorage access errors
+          }
+        });
+      }
+
+      function setError(id, msg) {
+        const el = document.querySelector('.error[data-for="' + id + '"]');
+        if (el) el.textContent = msg;
+      }
+
+      if (form) {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          const buyerName = document.querySelector("#buyer-name").value.trim();
+          const phoneMomo = document.querySelector("#phone-momo").value.trim();
+          const productLine = document.querySelector("#product-line").value;
+          const packQty = Number(document.querySelector("#pack-qty").value);
+          const dispatchRoute = document.querySelector("#dispatch-route").value;
+          const paymentMethod = document.querySelector("#payment-method").value;
+          const notes = document.querySelector("#notes").value.trim();
+          const statusBox = document.querySelector("#form-status");
+
+          let valid = true;
+          setError("buyer-name", "");
+          setError("phone-momo", "");
+          setError("product-line", "");
+          setError("pack-qty", "");
+
+          if (buyerName.length < 2) {
+            setError("buyer-name", "Please enter a buyer or shop name.");
+            valid = false;
+          }
+          if (!/^[0-9+\s-]{9,15}$/.test(phoneMomo)) {
+            setError("phone-momo", "Enter a valid phone or MoMo number (9–15 digits).");
+            valid = false;
+          }
+          if (!productLine) {
+            setError("product-line", "Please select a wholesale product line.");
+            valid = false;
+          }
+          if (!Number.isFinite(packQty) || packQty < 1) {
+            setError("pack-qty", "Quantity must be at least 1 pack or carton.");
+            valid = false;
+          }
+
+          if (!valid || !statusBox) {
+            if (statusBox) statusBox.hidden = true;
+            return;
+          }
+
+          statusBox.hidden = false;
+          statusBox.innerHTML =
+            "<strong>Wholesale Request Confirmed!</strong><br />" +
+            packQty + " pack(s) of <strong>" + productLine + "</strong> for <strong>" +
+            buyerName.replace(/</g, "&lt;") + "</strong> (" + phoneMomo.replace(/</g, "&lt;") +
+            ") &bull; Route: <strong>" + dispatchRoute + "</strong> &bull; Payment: <strong>" +
+            paymentMethod + "</strong>." +
+            (notes ? "<br /><em>Notes: " + notes.replace(/</g, "&lt;") + "</em>" : "");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
