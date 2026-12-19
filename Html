@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frimpomaah’s Luxurious Bags &amp; Co | Wholesale Catalog</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">F’s</span>
+        <span>Frimpomaah’s Luxurious Bags &amp; Co</span>
+      </a>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Catalog</a>
+        <a href="order.html">Wholesale Order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Kumasi Wholesale Hub &bull; Accra Bus Dispatch</p>
+          <h1>Bulk Bags &amp; Basics Built for Resellers</h1>
+          <p class="lead">
+            F’s_LuxuriousBags&amp;CO supplies Kumasi market stalls, boutiques, and
+            regional resellers with wholesale cartons, Cash &amp; MoMo settlement,
+            and fast dispatch from Kumasi to Accra.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="order.html">Request Wholesale Quote</a>
+            <a class="btn btn-outline" href="#catalog">Browse Catalog</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Dispatch Highlights">
+          <h2>Operations Snapshot</h2>
+          <ul>
+            <li><strong>Primary Model:</strong> Wholesale bales &amp; cartons</li>
+            <li><strong>Payments:</strong> Mobile Money (MoMo) &amp; Cash</li>
+            <li><strong>Dispatch:</strong> Bus station transfers to Accra</li>
+            <li><strong>Base:</strong> Kumasi, Ghana</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Wholesale Lineup</h2>
+            <p>Filter by category or search SKUs for carton availability.</p>
+          </div>
+          <div class="controls">
+            <label for="search-input" class="sr-only">Search products</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search bags, polos, tees..."
+            />
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Product categories">
+          <button type="button" class="filter-btn active" data-category="all">All</button>
+          <button type="button" class="filter-btn" data-category="bags">Bags</button>
+          <button type="button" class="filter-btn" data-category="apparel">Apparel</button>
+        </div>
+
+        <div id="product-grid" class="grid">
+          <article class="card" data-category="bags" data-name="children bags school packs">
+            <img
+              src="https://placehold.co/600x400/800020/FFD700?text=Children%27s+Bags"
+              alt="Assorted children's school bags in burgundy and gold wholesale packaging"
+            />
+            <div class="card-body">
+              <span class="tag">Bags &bull; Wholesale</span>
+              <h3>Children’s Bags</h3>
+              <p>Durable school and everyday kids' bags packed in reseller-ready bundles.</p>
+              <a class="card-link" href="order.html?item=Children%27s%20Bags">Order Pack &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="bags" data-name="backpacks commuter rucksacks">
+            <img
+              src="https://placehold.co/600x400/800020/FFD700?text=Backpacks"
+              alt="Structured commuter backpacks stacked for bulk wholesale dispatch"
+            />
+            <div class="card-body">
+              <span class="tag">Bags &bull; Wholesale</span>
+              <h3>Backpacks</h3>
+              <p>Reinforced student and travel backpacks with multi-zip compartments.</p>
+              <a class="card-link" href="order.html?item=Backpacks">Order Pack &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="bags" data-name="travel bags weekender duffel">
+            <img
+              src="https://placehold.co/600x400/800020/FFD700?text=Travel+Bags"
+              alt="Large travel and weekender duffel bags displayed for wholesale buyers"
+            />
+            <div class="card-body">
+              <span class="tag">Bags &bull; Wholesale</span>
+              <h3>Travel Bags</h3>
+              <p>High-capacity weekender and transit bags for highway and regional trips.</p>
+              <a class="card-link" href="order.html?item=Travel%20Bags">Order Pack &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="bags" data-name="tote bags lunch bags">
+            <img
+              src="https://placehold.co/600x400/800020/FFD700?text=Tote+%26+Lunch+Bags"
+              alt="Structured tote bags and insulated lunch bags in wholesale sets"
+            />
+            <div class="card-body">
+              <span class="tag">Bags &bull; Wholesale</span>
+              <h3>Tote &amp; Lunch Bags</h3>
+              <p>Everyday totes and insulated lunch carriers suited for retail markups.</p>
+              <a class="card-link" href="order.html?item=Tote%20%26%20Lunch%20Bags">Order Pack &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="apparel" data-name="polo basic tops shirts">
+            <img
+              src="https://placehold.co/600x400/800020/FFD700?text=Polo+Basic+Tops"
+              alt="Folded polo basic tops arranged in wholesale color runs"
+            />
+            <div class="card-body">
+              <span class="tag">Apparel &bull; Wholesale</span>
+              <h3>Polo Basic Tops</h3>
+              <p>Clean collared basics in core colorways for steady year-round turnover.</p>
+              <a class="card-link" href="order.html?item=Polo%20Basic%20Tops">Order Pack &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="apparel" data-name="unisex t-shirts tees">
+            <img
+              src="https://placehold.co/600x400/800020/FFD700?text=Unisex+T-Shirts"
+              alt="Unisex cotton t-shirts bundled for wholesale distribution"
+            />
+            <div class="card-body">
+              <span class="tag">Apparel &bull; Wholesale</span>
+              <h3>Unisex T-Shirts</h3>
+              <p>Versatile everyday tees supplied in size-assorted wholesale packs.</p>
+              <a class="card-link" href="order.html?item=Unisex%20T-Shirts">Order Pack &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>&copy; 2026 Frimpomaah’s Luxurious Bags &amp; Co (F’s_LuxuriousBags&amp;CO). Kumasi, Ghana.</p>
+      <a href="order.html">Wholesale Dispatch Form</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
