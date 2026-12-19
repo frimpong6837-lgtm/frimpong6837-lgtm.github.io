@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wholesale Order &amp; Dispatch | Frimpomaah’s Luxurious Bags &amp; Co</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">F’s</span>
+        <span>Frimpomaah’s Luxurious Bags &amp; Co</span>
+      </a>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Catalog</a>
+        <a href="order.html" aria-current="page">Wholesale Order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container narrow">
+      <h1>Wholesale Order &amp; Dispatch Request</h1>
+      <p class="lead">
+        Submit your carton quantities for Kumasi stall pickup or bus-station
+        dispatch to Accra.
+      </p>
+
+      <form id="wholesale-form" class="order-form" novalidate>
+        <div class="field">
+          <label for="buyer-name">Buyer or Shop Name</label>
+          <input id="buyer-name" name="buyerName" type="text" required />
+          <small class="error" data-for="buyer-name"></small>
+        </div>
+
+        <div class="field">
+          <label for="phone-momo">Phone / MoMo Number</label>
+          <input
+            id="phone-momo"
+            name="phoneMomo"
+            type="tel"
+            placeholder="024 XXX XXXX"
+            required
+          />
+          <small class="error" data-for="phone-momo"></small>
+        </div>
+
+        <div class="field">
+          <label for="product-line">Primary Product Line</label>
+          <select id="product-line" name="productLine" required>
+            <option value="">Select a wholesale line</option>
+            <option value="Children's Bags">Children’s Bags</option>
+            <option value="Backpacks">Backpacks</option>
+            <option value="Travel Bags">Travel Bags</option>
+            <option value="Tote & Lunch Bags">Tote &amp; Lunch Bags</option>
+            <option value="Polo Basic Tops">Polo Basic Tops</option>
+            <option value="Unisex T-Shirts">Unisex T-Shirts</option>
+          </select>
+          <small class="error" data-for="product-line"></small>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="pack-qty">Packs / Cartons</label>
+            <input id="pack-qty" name="packQty" type="number" min="1" value="5" required />
+            <small class="error" data-for="pack-qty"></small>
+          </div>
+
+          <div class="field">
+            <label for="dispatch-route">Dispatch Route</label>
+            <select id="dispatch-route" name="dispatchRoute" required>
+              <option value="Kumasi Pickup">Kumasi Stall / Pickup</option>
+              <option value="Accra Bus Dispatch">Bus Station Dispatch to Accra</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="payment-method">Payment Method</label>
+          <select id="payment-method" name="paymentMethod" required>
+            <option value="MoMo">Mobile Money (MoMo)</option>
+            <option value="Cash">Cash on Pickup / Settlement</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="notes">Color / Packaging Notes</label>
+          <textarea
+            id="notes"
+            name="notes"
+            rows="3"
+            placeholder="Preferred colors, terminal instructions, or delivery notes"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-gold">Confirm Wholesale Request</button>
+        <div id="form-status" class="status-box" role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>&copy; 2026 Frimpomaah’s Luxurious Bags &amp; Co (F’s_LuxuriousBags&amp;CO). Kumasi, Ghana.</p>
+      <a href="index.html">Back to Catalog</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
